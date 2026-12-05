@@ -1,0 +1,3 @@
+time,time_s,frame,type,track_ids,confidence,reason
+00:02.8,2.83,68,debris,,0.4,Dropped object: 155px static blob appeared beside truck #2 and stayed unchanged >=0.75s (not a tracked vehicle)
+00:04.0,4.0,96,debris,,0.29,Dropped object: 111px static blob appeared beside car #115 and stayed unchanged >=0.75s (not a tracked vehicle)

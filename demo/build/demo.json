@@ -1,0 +1,133 @@
+[
+ {
+  "id": "d01",
+  "kind": "img",
+  "img": "s-01.png",
+  "text": "Hello, we are team DinoTitans. This is the demo of our project: Context-Aware and Explainable Open-Set Traffic Anomaly Detection for Intelligent Road Surveillance.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.08,
+   0.5,
+   0.6
+  ]
+ },
+ {
+  "id": "d02",
+  "kind": "img",
+  "img": "c_problem.png",
+  "text": "Road cameras record everything, but nobody can watch every feed. Helmet violations, accidents and dropped objects are noticed late, or not at all. And a bare alarm is not enough: a reviewer needs to know what happened, when, and why. Our system takes a road video and answers all three."
+ },
+ {
+  "id": "d03",
+  "kind": "img",
+  "img": "s-05.png",
+  "text": "Here is how it works. Learned YOLOv8 detectors with ByteTrack find and follow vehicles, riders and helmets. We keep a history for every track: its box, speed and shape over time. Transparent rules then look for collisions, rider falls, triple riding, wrong-way driving, abrupt stops and dropped objects. An accident model only double-checks accident alerts. Every alert comes out with a time, a confidence and a reason.",
+  "zoom": [
+   1.0,
+   0.4,
+   0.45,
+   1.1,
+   0.6,
+   0.45
+  ]
+ },
+ {
+  "id": "d04",
+  "kind": "img",
+  "img": "t1.png",
+  "text": "Running it takes one command: an input video and an output path. This run reuses cached detections, so it finishes in about eleven seconds. A fresh run on an eight-core CPU takes about half a second per frame at default settings."
+ },
+ {
+  "id": "d05",
+  "kind": "img",
+  "img": "t2.png",
+  "text": "The program prints a summary for the clip: two hundred eighty-eight frames, thirteen unique riders with helmets, none without, and two accidents. One head is listed as unconfirmed, with the reason."
+ },
+ {
+  "id": "d06",
+  "kind": "img",
+  "img": "t3.png",
+  "text": "The event log lists every alert with its time, confidence and reason: the collision and the rider down, both backed up by the accident model."
+ },
+ {
+  "id": "d07",
+  "kind": "clip",
+  "src": "v2",
+  "ss": 0.0,
+  "to": 2.6,
+  "bg": "bg_v2.png",
+  "text": "Now the road clip. Each rider gets a box, blue for helmet and cyan for no helmet, with the model's confidence. The panel at top left shows live counts."
+ },
+ {
+  "id": "d08",
+  "kind": "clip",
+  "src": "v2",
+  "ss": 2.2,
+  "to": 4.2,
+  "bg": "bg_v2.png",
+  "text": "At two point seven seconds, two motorcycles touch and one loses seventy-nine percent of its speed. The red banner reports a collision, with its reason."
+ },
+ {
+  "id": "d09",
+  "kind": "clip",
+  "src": "v2",
+  "ss": 4.2,
+  "to": 6.2,
+  "bg": "bg_v2.png",
+  "text": "At four point seven, a rider goes from upright to lying down next to the bike: rider down. An earlier version also raised a false obstruction alert here. The new ghost filter removes it."
+ },
+ {
+  "id": "d10",
+  "kind": "clip",
+  "src": "v2",
+  "ss": 8.8,
+  "to": 12.0,
+  "bg": "bg_v2.png",
+  "text": "By the end, the system has counted thirteen unique riders with helmets. One bare head, half hidden behind a car, failed our stricter checks, so it is left unconfirmed instead of counted as a violation."
+ },
+ {
+  "id": "d11",
+  "kind": "clip",
+  "src": "v1",
+  "ss": 0.0,
+  "to": 5.0,
+  "bg": "bg_v1.png",
+  "text": "Now the truck clip. Boxes fall off a truck. The model has no cargo class: the open-set check simply notices a static colour blob that stays put beside a large vehicle, and raises an obstruction alert at two point eight and again at four point zero seconds."
+ },
+ {
+  "id": "d12",
+  "kind": "img",
+  "img": "c_results.png",
+  "text": "Here are the results. A collision and a rider down in the road clip, dropped cargo in the truck clip, and the helmet counts for both. Triple riding and wrong-way driving did not occur in these clips. Those rules are proven only on synthetic unit tests.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.06,
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "d13",
+  "kind": "img",
+  "img": "c_limits.png",
+  "text": "Now the limits. The clips are AI-generated with no ground truth, so we claim no accuracy. The rules were tuned on these two clips and need re-tuning on real footage. Next steps are labelled real video, proper evaluation and GPU inference."
+ },
+ {
+  "id": "d14",
+  "kind": "img",
+  "img": "s-11.png",
+  "text": "The code, README, annotated videos and event logs are in our public GitHub repository, with a script to download the models. Thank you, from team DinoTitans.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.08,
+   0.5,
+   0.5
+  ]
+ }
+]

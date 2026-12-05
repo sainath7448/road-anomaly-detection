@@ -1,0 +1,31 @@
+{
+  "video": "video2.mp4",
+  "frames": 288,
+  "fps": 24.0,
+  "unique_riders_with_helmet": 13,
+  "unique_riders_without_helmet": 0,
+  "triple_riding": 0,
+  "wrong_way": 0,
+  "accidents": 2,
+  "anomalies": 0,
+  "event_counts": {
+    "collision": 1,
+    "rider_fall": 1
+  },
+  "unconfirmed_head_tracks": [
+    {
+      "track": 46,
+      "verdict": "helmet",
+      "first_frame": 120,
+      "hits": 46,
+      "reason": "head not inside a person box (2% of frames)"
+    },
+    {
+      "track": 115,
+      "verdict": "not_helmet",
+      "first_frame": 238,
+      "hits": 50,
+      "reason": "person touches a motorcycle in only 82% of frames"
+    }
+  ]
+}

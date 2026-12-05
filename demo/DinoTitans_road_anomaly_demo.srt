@@ -1,0 +1,204 @@
+1
+00:00:00,350 --> 00:00:02,237
+Hello, we are team DinoTitans.
+
+2
+00:00:02,237 --> 00:00:04,250
+This is the demo of our project:
+
+3
+00:00:04,250 --> 00:00:10,478
+Context-Aware and Explainable Open-Set Traffic Anomaly Detection for Intelligent Road Surveillance.
+
+4
+00:00:11,278 --> 00:00:15,170
+Road cameras record everything, but nobody can watch every feed.
+
+5
+00:00:15,170 --> 00:00:20,095
+Helmet violations, accidents and dropped objects are noticed late, or not at all.
+
+6
+00:00:20,095 --> 00:00:25,324
+And a bare alarm is not enough: a reviewer needs to know what happened, when, and why.
+
+7
+00:00:25,324 --> 00:00:28,486
+Our system takes a road video and answers all three.
+
+8
+00:00:29,286 --> 00:00:30,589
+Here is how it works.
+
+9
+00:00:30,589 --> 00:00:35,865
+Learned YOLOv8 detectors with ByteTrack find and follow vehicles, riders and helmets.
+
+10
+00:00:35,865 --> 00:00:40,209
+We keep a history for every track: its box, speed and shape over time.
+
+11
+00:00:40,209 --> 00:00:45,795
+Transparent rules then look for collisions, rider falls, triple riding, wrong-way driving,
+
+12
+00:00:45,795 --> 00:00:47,843
+abrupt stops and dropped objects.
+
+13
+00:00:47,843 --> 00:00:51,132
+An accident model only double-checks accident alerts.
+
+14
+00:00:51,132 --> 00:00:54,918
+Every alert comes out with a time, a confidence and a reason.
+
+15
+00:00:55,718 --> 00:00:59,555
+Running it takes one command: an input video and an output path.
+
+16
+00:00:59,555 --> 00:01:03,991
+This run reuses cached detections, so it finishes in about eleven seconds.
+
+17
+00:01:03,991 --> 00:01:09,326
+A fresh run on an eight-core CPU takes about half a second per frame at default settings.
+
+18
+00:01:10,126 --> 00:01:14,446
+The program prints a summary for the clip: two hundred eighty-eight frames,
+
+19
+00:01:14,446 --> 00:01:18,420
+thirteen unique riders with helmets, none without, and two accidents.
+
+20
+00:01:18,420 --> 00:01:21,358
+One head is listed as unconfirmed, with the reason.
+
+21
+00:01:22,158 --> 00:01:26,156
+The event log lists every alert with its time, confidence and reason:
+
+22
+00:01:26,156 --> 00:01:30,270
+the collision and the rider down, both backed up by the accident model.
+
+23
+00:01:31,070 --> 00:01:32,230
+Now the road clip.
+
+24
+00:01:32,230 --> 00:01:38,093
+Each rider gets a box, blue for helmet and cyan for no helmet, with the model's confidence.
+
+25
+00:01:38,093 --> 00:01:40,670
+The panel at top left shows live counts.
+
+26
+00:01:41,470 --> 00:01:43,053
+At two point seven seconds,
+
+27
+00:01:43,053 --> 00:01:47,157
+two motorcycles touch and one loses seventy-nine percent of its speed.
+
+28
+00:01:47,157 --> 00:01:50,206
+The red banner reports a collision, with its reason.
+
+29
+00:01:51,006 --> 00:01:56,347
+At four point seven, a rider goes from upright to lying down next to the bike: rider down.
+
+30
+00:01:56,347 --> 00:02:00,027
+An earlier version also raised a false obstruction alert here.
+
+31
+00:02:00,027 --> 00:02:01,926
+The new ghost filter removes it.
+
+32
+00:02:02,726 --> 00:02:06,862
+By the end, the system has counted thirteen unique riders with helmets.
+
+33
+00:02:06,862 --> 00:02:10,823
+One bare head, half hidden behind a car, failed our stricter checks,
+
+34
+00:02:10,823 --> 00:02:14,318
+so it is left unconfirmed instead of counted as a violation.
+
+35
+00:02:15,118 --> 00:02:16,272
+Now the truck clip.
+
+36
+00:02:16,272 --> 00:02:17,670
+Boxes fall off a truck.
+
+37
+00:02:17,670 --> 00:02:19,432
+The model has no cargo class:
+
+38
+00:02:19,432 --> 00:02:25,083
+the open-set check simply notices a static colour blob that stays put beside a large vehicle,
+
+39
+00:02:25,083 --> 00:02:30,430
+and raises an obstruction alert at two point eight and again at four point zero seconds.
+
+40
+00:02:31,230 --> 00:02:32,435
+Here are the results.
+
+41
+00:02:32,435 --> 00:02:36,969
+A collision and a rider down in the road clip, dropped cargo in the truck clip,
+
+42
+00:02:36,969 --> 00:02:38,748
+and the helmet counts for both.
+
+43
+00:02:38,748 --> 00:02:42,478
+Triple riding and wrong-way driving did not occur in these clips.
+
+44
+00:02:42,478 --> 00:02:45,462
+Those rules are proven only on synthetic unit tests.
+
+45
+00:02:46,262 --> 00:02:47,178
+Now the limits.
+
+46
+00:02:47,178 --> 00:02:51,636
+The clips are AI-generated with no ground truth, so we claim no accuracy.
+
+47
+00:02:51,636 --> 00:02:56,217
+The rules were tuned on these two clips and need re-tuning on real footage.
+
+48
+00:02:56,217 --> 00:03:00,614
+Next steps are labelled real video, proper evaluation and GPU inference.
+
+49
+00:03:01,414 --> 00:03:06,847
+The code, README, annotated videos and event logs are in our public GitHub repository,
+
+50
+00:03:06,847 --> 00:03:09,184
+with a script to download the models.
+
+51
+00:03:09,184 --> 00:03:11,206
+Thank you, from team DinoTitans.
+

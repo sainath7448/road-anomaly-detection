@@ -1,0 +1,308 @@
+1
+00:00:00,350 --> 00:00:00,854
+Welcome.
+
+2
+00:00:00,854 --> 00:00:06,335
+This is a slide-by-slide walkthrough of our project, from team DinoTitans: explainable,
+
+3
+00:00:06,335 --> 00:00:09,926
+open-set traffic anomaly detection for road surveillance.
+
+4
+00:00:10,726 --> 00:00:12,710
+The idea: a road video goes in.
+
+5
+00:00:12,710 --> 00:00:18,278
+The system spots unexpected or unsafe events and explains each alert in plain language:
+
+6
+00:00:18,278 --> 00:00:21,862
+collisions, rider falls, missing helmets, triple riding,
+
+7
+00:00:21,862 --> 00:00:24,166
+wrong-way driving and dropped cargo.
+
+8
+00:00:24,166 --> 00:00:27,046
+Out come an annotated video and an event log.
+
+9
+00:00:27,846 --> 00:00:29,353
+What makes it different?
+
+10
+00:00:29,353 --> 00:00:33,624
+It is open-set, so dropped-object detection has no fixed class list.
+
+11
+00:00:33,624 --> 00:00:34,943
+Every alert says why.
+
+12
+00:00:34,943 --> 00:00:38,084
+Learned detectors feed transparent, tunable rules.
+
+13
+00:00:38,084 --> 00:00:40,910
+It runs on a plain CPU and writes audit logs.
+
+14
+00:00:40,910 --> 00:00:45,558
+Most systems only detect objects; this one reasons about events over time.
+
+15
+00:00:46,358 --> 00:00:47,879
+Features, in plain words.
+
+16
+00:00:47,879 --> 00:00:51,042
+Helmet counting is learned and counts unique riders.
+
+17
+00:00:51,042 --> 00:00:53,779
+Collision and rider down are rules on tracks.
+
+18
+00:00:53,779 --> 00:00:55,422
+Dropped object is open-set.
+
+19
+00:00:55,422 --> 00:00:58,828
+Triple riding is three or more people on one motorcycle,
+
+20
+00:00:58,828 --> 00:01:01,140
+wrong-way is against the traffic flow,
+
+21
+00:01:01,140 --> 00:01:05,702
+and abrupt stop is a vehicle almost stopping within a fraction of a second.
+
+22
+00:01:06,502 --> 00:01:08,485
+The process flow has six steps.
+
+23
+00:01:08,485 --> 00:01:09,317
+Frames go in.
+
+24
+00:01:09,317 --> 00:01:12,707
+Learned detectors find vehicles, persons and helmets.
+
+25
+00:01:12,707 --> 00:01:14,946
+A history is built for every track.
+
+26
+00:01:14,946 --> 00:01:16,801
+The rule engine finds events.
+
+27
+00:01:16,801 --> 00:01:20,192
+The accident model only corroborates accident alerts.
+
+28
+00:01:20,192 --> 00:01:24,094
+Each alert gets a reason, confidence and time on the overlay.
+
+29
+00:01:24,894 --> 00:01:27,389
+These are real output frames: the road clip,
+
+30
+00:01:27,389 --> 00:01:31,414
+with the collision and rider down in the event log, and the truck clip,
+
+31
+00:01:31,414 --> 00:01:33,966
+with dropped cargo flagged as an obstruction.
+
+32
+00:01:34,766 --> 00:01:35,880
+The architecture.
+
+33
+00:01:35,880 --> 00:01:39,811
+A command-line script runs each video through three modules.
+
+34
+00:01:39,811 --> 00:01:44,724
+detect stage runs the learned models with ByteTrack and caches the results.
+
+35
+00:01:44,724 --> 00:01:49,442
+events dot py builds tracks, votes on helmets and applies the six rules.
+
+36
+00:01:49,442 --> 00:01:53,438
+render dot py draws the overlay and writes H.264 with ffmpeg.
+
+37
+00:01:54,238 --> 00:01:55,570
+How the rules decide.
+
+38
+00:01:55,570 --> 00:01:59,501
+Collision: two tracked vehicles' boxes touch, were closing in,
+
+39
+00:01:59,501 --> 00:02:03,115
+and then one loses at least seventy percent of its speed.
+
+40
+00:02:03,115 --> 00:02:07,935
+Rider fall: a person's box turns from upright to lying, beside a motorcycle.
+
+41
+00:02:07,935 --> 00:02:12,310
+Triple riding: three or more people on one motorcycle for six frames.
+
+42
+00:02:13,110 --> 00:02:16,239
+Here the collision rule fires at two point seven seconds,
+
+43
+00:02:16,239 --> 00:02:18,654
+and the rider-down rule at four point seven.
+
+44
+00:02:19,454 --> 00:02:24,229
+Wrong-way: a vehicle's direction is compared with the local flow of other tracks,
+
+45
+00:02:24,229 --> 00:02:27,648
+and flagged if it opposes at least eighty percent of them.
+
+46
+00:02:27,648 --> 00:02:32,600
+Abrupt stop: speed drops below fifteen percent within about four tenths of a second.
+
+47
+00:02:32,600 --> 00:02:36,373
+Dropped object: a static colour blob outside every detected box,
+
+48
+00:02:36,373 --> 00:02:40,145
+unchanged for three quarters of a second beside a large vehicle.
+
+49
+00:02:40,145 --> 00:02:41,678
+No object class is needed.
+
+50
+00:02:42,478 --> 00:02:47,848
+The open-set rule catches the falling cargo at two point eight and four point zero seconds,
+
+51
+00:02:47,848 --> 00:02:49,678
+without being trained on cargo.
+
+52
+00:02:50,478 --> 00:02:52,880
+Helmet counting uses tracking and a vote.
+
+53
+00:02:52,880 --> 00:02:54,755
+ByteTrack gives each head an id.
+
+54
+00:02:54,755 --> 00:02:58,680
+A head counts only if it sits on a motorcycle, inside a person box,
+
+55
+00:02:58,680 --> 00:03:00,203
+for at least eight frames.
+
+56
+00:03:00,203 --> 00:03:05,242
+Per track we add up the model's confidence for each class, and the biggest total wins.
+
+57
+00:03:05,242 --> 00:03:09,870
+A no-helmet verdict needs a big enough, unhidden head, or it stays unconfirmed.
+
+58
+00:03:10,670 --> 00:03:16,638
+The technologies: Python and PyTorch on CPU, Ultralytics YOLOv8 for vehicles,
+
+59
+00:03:16,638 --> 00:03:23,536
+helmets and the advisory accident model, ByteTrack, Hugging Face Hub for weights, OpenCV,
+
+60
+00:03:23,536 --> 00:03:24,854
+NumPy and ffmpeg.
+
+61
+00:03:25,654 --> 00:03:27,052
+Performance: CPU only.
+
+62
+00:03:27,052 --> 00:03:32,582
+We measured about half a second per frame at default settings on an eight-core machine.
+
+63
+00:03:32,582 --> 00:03:37,730
+Smaller input, no accident model and frame stride go faster, but can miss events.
+
+64
+00:03:37,730 --> 00:03:40,654
+Results are cached, and no paid APIs are used.
+
+65
+00:03:41,454 --> 00:03:42,201
+The results.
+
+66
+00:03:42,201 --> 00:03:46,245
+Truck clip: two helmeted riders, and dropped cargo flagged twice.
+
+67
+00:03:46,245 --> 00:03:50,352
+Road clip: thirteen helmeted riders, a collision and a rider down.
+
+68
+00:03:50,352 --> 00:03:55,268
+A false obstruction alert and one doubtful no-helmet head are now filtered out.
+
+69
+00:03:55,268 --> 00:03:58,566
+Triple riding and wrong-way never fired on the clips.
+
+70
+00:03:59,366 --> 00:04:00,038
+The limits.
+
+71
+00:04:00,038 --> 00:04:04,560
+Both clips are AI-generated with no ground truth, so we claim no accuracy.
+
+72
+00:04:04,560 --> 00:04:09,021
+Rules and filters were tuned on them, and helmet counts are lower bounds.
+
+73
+00:04:09,021 --> 00:04:12,871
+Triple riding and wrong-way are proven only on synthetic tests.
+
+74
+00:04:12,871 --> 00:04:14,582
+Next: labelled real footage.
+
+75
+00:04:15,382 --> 00:04:16,074
+Thank you.
+
+76
+00:04:16,074 --> 00:04:20,779
+The code, README and annotated outputs are in our GitHub repository.
+
+77
+00:04:20,779 --> 00:04:21,886
+Team DinoTitans.
+

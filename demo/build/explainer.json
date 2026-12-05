@@ -1,0 +1,190 @@
+[
+ {
+  "id": "e01",
+  "kind": "img",
+  "img": "s-01.png",
+  "text": "Welcome. This is a slide-by-slide walkthrough of our project by team DinoTitans: Indresh Elluru, Chava Venkata Prasanna Vineetha, Rakshitha Ummadisetti and Sesha Sainath Rekhapalli. The problem: explainable, open-set traffic anomaly detection for road surveillance.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.7,
+   1.15,
+   0.5,
+   0.8
+  ]
+ },
+ {
+  "id": "e02",
+  "kind": "img",
+  "img": "s-02.png",
+  "text": "The idea: a road video goes in. The system spots unexpected or unsafe events and explains every alert in plain language. It flags collisions, rider falls, missing helmets, triple riding, wrong-way driving and cargo dropped on the road. Out come an annotated video and an event log.",
+  "zoom": [
+   1.0,
+   0.3,
+   0.35,
+   1.2,
+   0.65,
+   0.6
+  ]
+ },
+ {
+  "id": "e03",
+  "kind": "img",
+  "img": "s-03.png",
+  "text": "What makes it different? It is open-set, so dropped-object detection is not limited to a fixed class list. Every alert says why. It combines learned detectors with transparent, tunable rules. It runs on a plain CPU and writes audit logs. Most systems only detect objects; this one reasons about events over time.",
+  "zoom": [
+   1.0,
+   0.25,
+   0.35,
+   1.15,
+   0.75,
+   0.65
+  ]
+ },
+ {
+  "id": "e04",
+  "kind": "img",
+  "img": "s-04.png",
+  "text": "Features, in plain words. Helmet counting is learned, and counts unique riders. Collision and rider down are rules on tracks. Dropped object is open-set. Triple riding is three or more people on one motorcycle, wrong-way is driving against the local traffic flow, and abrupt stop is a moving vehicle almost stopping within a fraction of a second.",
+  "zoom": [
+   1.12,
+   0.5,
+   0.3,
+   1.12,
+   0.5,
+   0.7
+  ]
+ },
+ {
+  "id": "e05",
+  "kind": "img",
+  "img": "s-05.png",
+  "text": "The process flow has six steps. Frames go in. Learned detectors find vehicles, persons and helmets. A history is built for every track. The rule engine reads it to find events. The accident model only corroborates accident alerts. Each alert then gets a reason, a confidence and a time, drawn on the overlay.",
+  "zoom": [
+   1.0,
+   0.4,
+   0.45,
+   1.12,
+   0.6,
+   0.45
+  ]
+ },
+ {
+  "id": "e06",
+  "kind": "img",
+  "img": "c_frames.png",
+  "text": "These are real output frames: the road clip, with the collision and rider down in the event log, and the truck clip, with dropped cargo flagged as an obstruction.",
+  "zoom": [
+   1.0,
+   0.3,
+   0.5,
+   1.12,
+   0.7,
+   0.5
+  ]
+ },
+ {
+  "id": "e07",
+  "kind": "img",
+  "img": "s-07.png",
+  "text": "The architecture. A command-line script takes a video or a folder and runs three modules. detect stage runs the learned models with ByteTrack, and caches the results. events dot py builds tracks, votes on helmets and applies the six rules. render dot py draws the overlay with OpenCV and writes H.264 with ffmpeg. Keep the cache to re-tune the rules in seconds.",
+  "zoom": [
+   1.12,
+   0.5,
+   0.3,
+   1.12,
+   0.5,
+   0.75
+  ]
+ },
+ {
+  "id": "e08",
+  "kind": "img",
+  "img": "c_rules1.png",
+  "text": "How the rules decide. Collision: two tracked vehicles' boxes touch, were closing in, and then one loses at least seventy percent of its speed. Rider fall: a person's box turns from upright to lying, beside a motorcycle. Triple riding: three or more people on one motorcycle for six frames."
+ },
+ {
+  "id": "e09",
+  "kind": "clip",
+  "src": "v2",
+  "ss": 2.2,
+  "to": 5.2,
+  "bg": "bg_v2.png",
+  "text": "Here the collision rule fires at two point seven seconds, and the rider-down rule at four point seven."
+ },
+ {
+  "id": "e10",
+  "kind": "img",
+  "img": "c_rules2.png",
+  "text": "Wrong-way: a vehicle's direction is compared with the local flow of other tracks, and flagged if it opposes at least eighty percent of them. Abrupt stop: speed drops below fifteen percent within about four tenths of a second. Dropped object: a static colour blob outside every detected box, unchanged for three quarters of a second beside a large vehicle. No object class is needed."
+ },
+ {
+  "id": "e11",
+  "kind": "clip",
+  "src": "v1",
+  "ss": 0.0,
+  "to": 5.0,
+  "bg": "bg_v1.png",
+  "text": "The open-set rule catches the falling cargo at two point eight and four point zero seconds, without being trained on cargo."
+ },
+ {
+  "id": "e12",
+  "kind": "img",
+  "img": "c_helmet.png",
+  "text": "Helmet counting uses tracking and a vote. ByteTrack gives each head an id. A head only counts if it sits on a motorcycle, inside a person box, for at least eight frames. Per track we add up the model's confidence for each class, and the biggest total wins. A no-helmet verdict needs a big enough head and a rider who is not hidden, otherwise it stays unconfirmed."
+ },
+ {
+  "id": "e13",
+  "kind": "img",
+  "img": "s-08.png",
+  "text": "The technologies: Python and PyTorch on CPU, Ultralytics YOLOv8 for vehicles, helmets and the advisory accident model, ByteTrack, Hugging Face Hub for weights, OpenCV, NumPy and ffmpeg.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.1,
+   0.5,
+   0.6
+  ]
+ },
+ {
+  "id": "e14",
+  "kind": "img",
+  "img": "c_perf.png",
+  "text": "Performance: CPU only. We measured about half a second per frame at default settings on an eight-core machine. Smaller input, no accident model and frame stride go much faster, but can miss events. Results are cached, and there are no paid APIs. We measured no GPU numbers."
+ },
+ {
+  "id": "e15",
+  "kind": "img",
+  "img": "c_results.png",
+  "text": "The results. Truck clip: two helmeted riders, and dropped cargo flagged twice. Road clip: thirteen helmeted riders, no confirmed violation, a collision and a rider down. A false obstruction alert and one doubtful no-helmet head were removed by our new checks. Triple riding and wrong-way never fired on the clips.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.06,
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "e16",
+  "kind": "img",
+  "img": "c_limits.png",
+  "text": "The limits. Both clips are AI-generated with no ground truth, so we claim no accuracy. The rules and filters were tuned on them, and helmet counts are now lower bounds. Triple riding and wrong-way are proven only on synthetic tests. Next: labelled real footage and proper evaluation."
+ },
+ {
+  "id": "e17",
+  "kind": "img",
+  "img": "s-11.png",
+  "text": "Thank you. The code, README and annotated outputs are in our GitHub repository. Team DinoTitans.",
+  "zoom": [
+   1.0,
+   0.5,
+   0.5,
+   1.08,
+   0.5,
+   0.5
+  ]
+ }
+]

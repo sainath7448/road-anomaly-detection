@@ -1,0 +1,8 @@
+ultralytics>=8.3
+opencv-python-headless
+numpy
+lap
+huggingface_hub
+# torch CPU build: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# ffmpeg must be on PATH
+pytest   # only for: python -m pytest -q tests

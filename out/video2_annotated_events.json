@@ -1,0 +1,20 @@
+[
+  {
+    "time": "00:02.7",
+    "time_s": 2.71,
+    "frame": 65,
+    "type": "collision",
+    "track_ids": "6;11",
+    "confidence": 0.5,
+    "reason": "Collision: motorcycle #6 x motorcycle #11, box IoU 0.06 + speed drop 79% (#11); accident model corroborates (detected-injury 0.59)"
+  },
+  {
+    "time": "00:04.7",
+    "time_s": 4.67,
+    "frame": 112,
+    "type": "rider_fall",
+    "track_ids": "7;11",
+    "confidence": 0.91,
+    "reason": "Rider down: person #7 box aspect 0.55->1.37 (upright->lying) next to motorcycle #11; accident model corroborates (detected-injury 0.90)"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "time": "00:02.8",
+    "time_s": 2.83,
+    "frame": 68,
+    "type": "debris",
+    "track_ids": "",
+    "confidence": 0.4,
+    "reason": "Dropped object: 155px static blob appeared beside truck #2 and stayed unchanged >=0.75s (not a tracked vehicle)"
+  },
+  {
+    "time": "00:04.0",
+    "time_s": 4.0,
+    "frame": 96,
+    "type": "debris",
+    "track_ids": "",
+    "confidence": 0.29,
+    "reason": "Dropped object: 111px static blob appeared beside car #115 and stayed unchanged >=0.75s (not a tracked vehicle)"
+  }
+]

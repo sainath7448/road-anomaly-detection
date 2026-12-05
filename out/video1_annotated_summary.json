@@ -1,0 +1,15 @@
+{
+  "video": "video1.mp4",
+  "frames": 121,
+  "fps": 24.0,
+  "unique_riders_with_helmet": 2,
+  "unique_riders_without_helmet": 0,
+  "triple_riding": 0,
+  "wrong_way": 0,
+  "accidents": 0,
+  "anomalies": 2,
+  "event_counts": {
+    "debris": 2
+  },
+  "unconfirmed_head_tracks": []
+}
